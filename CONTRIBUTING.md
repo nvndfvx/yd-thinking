@@ -33,3 +33,7 @@
 
 > 没有测试的算子 = 没有算子。
 > 写不出可证伪字段的能力 = 不该进这个仓库的能力。
+
+## English
+
+This repo is Chinese-first. Issues and pull requests are welcome in **Chinese or English**; the review criteria above apply either way. If you are adding an example, register it in `examples/README.md` and make sure `python evals/run.py` stays green.

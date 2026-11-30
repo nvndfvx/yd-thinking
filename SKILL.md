@@ -157,10 +157,10 @@ INSUFFICIENT（问 ≤2 个问题，停）
 ```
 kernel/     公理长版（含例子，按需读）
 router/     四轴表 + 兜底
-operators/  verbs（6 个动作）/ flows（5 条流程）/ lenses（2 面镜子）
+operators/  verbs（6 个动作）/ flows（5 条主流程 + defensive 叠加器）/ lenses（2 面镜子）
 compiler/   输出契约 schema.yaml
 templates/  输出模板（由 schema 派生，不要单独改）
 guardrails/ 七道门禁的可检验定义
-examples/   5 个跨域完整例子（含"拒答"那一个）
+examples/   6 个跨域完整例子（含"拒答"那一个，索引见 examples/README.md）
 evals/      可执行评测（cases.jsonl + run.py + CI）
 ```

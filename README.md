@@ -1,198 +1,147 @@
 # YD Thinking
 
-> **追是方向，压是力度，判要能推翻。**
+**一个会拒绝的决策分析技能（agent skill）· 中文优先**
 
-一套用于**复杂问题分析、决策、风险排查与复盘**的推理技能（agent skill）。
+![license](https://img.shields.io/badge/license-CC%20BY%204.0%20%2B%20MIT-blue.svg)
+![format](https://img.shields.io/badge/format-agent%20skill-6f42c1.svg)
+![works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20DSH-informational.svg)
 
-不是"思维模型笔记合集"，而是一个**会拒绝的分析器**：它给最稳解 + 验证标准 + 证伪条件；信息不足时宁可拒答，也不硬编一个听起来完整的判断。
+> 追是方向，压是力度，判要能推翻。
 
----
+问 AI「我要不要辞职做独立开发」，你大概会拿到一段听起来对、但什么也决定不了的话。
 
-## 这是什么
+这个技能只做一件事：把一个真实问题，逼成一份**能执行、能验、能回炉**的判断。它给**最稳解**，不给最优解；信息不够时它宁可拒答，也不硬编一个完整的错答案。
 
-| 常见疑问 | 答案 |
-|---|---|
-| 它是提示词模板吗？ | 不是。它有路由、流程、输出契约、门禁和可执行评测 |
-| 它是知识库吗？ | 不是。它不解释"什么是复利"，它帮你判断"这个月要不要把钱投进去" |
-| 它是笔记合集吗？ | 不是。11 个手写模型被重组成 **6 个动作 + 6 条流程 + 2 面镜子**，每个都有输入输出契约 |
-| 它会给答案吗？ | 会给，但附带"什么情况下我就错了"和"怎么验证有没有效" |
-| 信息不够时会怎样？ | **拒答**，只问 ≤2 个关键问题，然后停下 |
+## 它跟"思维模型合集"差在哪
 
----
-
-## YD 思维模型是什么
-
-它源自 11 个手写思维模型，这套技能把它们重组成了可调用、可评测的结构：
-
-| 原始模型 | 现在的位置 | 一句话 |
+| | 思维模型合集 | 本技能 |
 |---|---|---|
-| 九步深度思维法 | `operators/flows/vertical.md` | 单线到底：定性 → 功能 → 机制 → 结构 → 排序 → 锚定自己 → 路径 → 组合 → 验证 |
-| 九步阴阳交汇 | `operators/flows/spiral.md` | 维度并存不是二选一；找交汇处的质变点；螺旋往上"脱一层" |
-| 多元思维模型 | `operators/verbs/collide.md` + 公理 A | 多学科交叉判断，抵消单一视角的偏见 |
-| 多维称重法 | `operators/verbs/weigh.md` | 排权重、分清想法与感受、先排除明显错的 |
-| 碰撞溯源法 | `operators/verbs/collide.md` | 外化 → 碰撞 → 确认 → 追问 → 验证 → 整合 → 记录 → 行动 |
-| 九步风控决策法 | `operators/flows/defensive.md` | 防守型：多路推演、算最坏情况占比、选最稳不选最优 |
-| 两头中间法 | `operators/flows/structure.md` | 结果倒推路径：先定弧线两头，再往里填事件 |
-| 综合思维模型 | `templates/output.md` | 一次完整分析的固定骨架 |
-| 杠杆思维 | `operators/flows/diagnose.md` | 支点（可测、不动）→ 杠杆（积累）→ 缝隙（从无到有） |
-| 根源系统（追·压） | `operators/verbs/trace.md` | **追根溯源，持续施压，系统自现。不是够用，是想通。** |
-| 废掉自己的清单 | `operators/lenses/failure-list.md` | 7 步废掉链，只找**最靠前**的失效点 |
+| 怎么选方法 | 给你 12 个模型自己挑 | 先答 4 个 yes/no，路由只出一条路径，不许挑 |
+| 输出什么 | 一段话（读完就忘） | `answer`（≤200 字，第一句就是结论）+ `payload`（YAML 契约，可续接、可校验） |
+| 怎么知道它错了 | 不知道 | 七道门禁交证据、`kill_criteria` 写死改主意的条件、`reentry` 写死回来看的时间 |
+| 能不能测 | 不能 | 17 条路由用例 + 5 份 payload 契约校验，无需 LLM，CI 每次 push 都跑 |
 
-### 六条公理（这套模型的内核）
+## 30 秒看它做了什么
 
-- **A 多元** — 规律跨领域共同作用，单一直觉必然片面
-- **B 阴阳** — 阴与阳交缠转化、螺旋往上；不是选一边，阴中有阳，阳中有阴
-- **C 结构** — 先看由什么构成、各部分什么关系、根在哪，再看现象
-- **D 杠杆** — 支点越稳，杠杆越长；缝隙是结构与结构之间的接口
-- **E 追压** — 追是方向，压是力度；**压了才知道，不压永远不知道**
-- **F 反向** — 贪轻松 → 凭感觉 → 短视换向 → 内耗 → 怕试错 → 跟风 → 平庸
+输入：我的视频号做了 8 个月还是起不来。
 
-> 内核还带三条"刹车"，缺了它们上面六条会退化成万能话术：
-> **支点必须可测** · **压必须带期限/信号/到点复盘** · **极点必须事前定义**。
-
----
-
-## 它和"思维模型笔记"的区别
-
-1. **会追根** —— 不接受"执行力不够"，要求至少两个候选根被明确否掉
-2. **会算代价** —— 最坏情况必须给数字和占比，`占比 > 天花板` 的选项直接出局
-3. **会拒绝** —— 信息不足时停下问问题，不给悬空的完整判断
-4. **可被推翻** —— 每条结论都带 `kill_criteria` 和"我会在什么情况下改主意"
-
----
-
-## 30 秒看它做什么
-
-输入：
-
-> 我的视频号做了 8 个月还是起不来。
-
-它不会回你"多拍、蹭热点、优化封面"。它会回：
+别的工具会回"多拍、蹭热点、优化封面"。本技能会回：
 
 ```
-结论：不是拍得少，是没有一个『看完想找你』的落点。补落点，别加频率。
+结论：不是拍得少，是没有一个「看完想找你」的落点。补落点，别加频率。
 第一步：今天列完播率最高的 3 条，写下它们各自是写给谁的。
 改主意的条件：连续 10 条都写给具体的人，完播率仍低于 25%。
 ```
 
-区别不在结论，在于**结论被追过根、排过权重、还附了一个能推翻它的条件**。
+区别不在结论，在**这个结论被追过根、排过权重、还附了一个能推翻它的条件**。
 
----
+## 它什么时候会跟你说"信息不够"
+
+这是本技能的第一条纪律：**宁可说"信息不够"，不要给一个听起来完整但悬空的判断。**
+
+当缺的那一格会改变结论时，它只问 ≤2 个问题，然后停下等你，不猜。
+
+`examples/example-insufficient.md` 是一份完整的拒答示例。
 
 ## 安装
 
-### Claude Code
+**Claude Code**
 
 ```bash
 git clone https://github.com/nvndfvx/yd-thinking.git ~/.claude/skills/yd-thinking
 ```
 
-### DSH（DeepSeek Harness）
+Windows PowerShell：
 
-把本目录放到：
-
-```
-D:\dsh-home\skills\yd-thinking\
+```powershell
+git clone https://github.com/nvndfvx/yd-thinking.git "$env:USERPROFILE\.claude\skills\yd-thinking"
 ```
 
-并在技能索引里登记。
+**Codex / 其他 CLI agent**：把整个目录放进它的 skills 目录；若运行时不支持目录式技能，直接把 `SKILL.md` 作为系统提示词即可 —— 六条公理、四轴路由、七道门禁全部内联，单文件也能跑。
 
-### 其他 agent / 手动
+**DSH 等本地 skills 目录**：把目录放进你的 skills 根目录（`<skills-root>/yd-thinking/`），并在技能索引里登记一行。
 
-把整个目录复制进你的 skills 目录即可。核心入口是 `SKILL.md`，其余文件按需加载（`SKILL.md` 里写了加载顺序和预算，不要一次全读）。
+## 怎么触发
 
----
+说出这类句子，它就会被调用：
 
-## 怎么用
+- 「我要不要 / 该不该选 X」「值不值得投入 / 学」
+- 「这件事为什么做不起来」「我该怎么突破」
+- 「帮我追根因」「这个方案有什么风险」
+- 「帮我复盘这次失败」「为什么我总是三分钟热度」
+- 「这个剧本 / 内容第二幕塌了」
 
-### 1. 直接说人话
+**不用于**：知识问答、情绪陪聊、写文档、单纯要一份文案。
 
-| 你会说 | 它走 |
-|---|---|
-| 我要不要 / 该不该 X、值不值得投入 | 决策流程（可逆走轻、不可逆走风控） |
-| 这件事为什么做不起来 / 我怎么突破 | 追根 + 找缝隙 |
-| 帮我追根因 / 这个方案有什么风险 | 追根 / 风控 |
-| 帮我复盘这次失败 / 为什么我总是三分钟热度 | 复盘 |
-| 这个剧本第二幕塌了 | 结构流程（两头中间） |
+## 输出长什么样
 
-### 2. 它会先判四件事
+人能只读 `answer` 就做决定，agent 能只读 `payload` 就续接。下面是 `examples/example-vertical.md` 的片段：
 
-`settled`（已经发生了吗）· `choose`（在互斥选项里选吗）· `multi`（涉及多方吗）· `oneway`（错了能退回来吗）
+```yaml
+answer:
+  verdict: "报首期，第三周没出成片就退"
+  why:
+    - "卡的是交付感不是技术，需要产出倒逼"
+    - "6800 占可用现金 8%，最坏情况可承受"
+    - "真实风险是买了不看，判定点放在第 3 周"
+  first_step: "今天 20:00 前付首期 6800，拿到课表与作业入口"
+  what_would_change_my_mind: "开课后发现作业点评是 AI 批的，且没有公布点评排期"
 
-判不出来、而且缺了会改变结论 → 它只问你 **≤2 个问题**，然后停。
-
-### 3. 输出分两段
-
-- **answer** —— 给人读，≤200 字，第一句就是结论
-- **payload** —— 给机器读，字段固定（见 `compiler/schema.yaml`）
-
-人读前一段就能做决定；agent 读后一段就能续接。
-
-### 4. 它会拒绝你
-
-```
-我需要先知道两件事：
-1. 对方给的薪资，以及你现在这份的薪资（具体数字，不是"还不错"）
-2. 这个 offer 有多长有效期，拒了之后还回得来吗
-
-（拿到这两个答案我再判。现在给结论会是编的。）
+decision:
+  confidence: mid
+  kill_criteria:
+    - "第 3 周结束还没有交出第一条完整成片"
+    - "开课后发现作业点评由 AI 批量生成且无排期"
 ```
 
-**拒答不是失败，是这个技能最值钱的部分。**
-
----
-
-## 目录结构
+## 仓库结构
 
 ```
-SKILL.md                  入口：公理 + 四轴路由 + 加载顺序 + 七道门禁
-kernel/principles.md      六条公理长版（含可证伪要求）
-router/axes.yaml          四轴路由表（机器可读）
-router/fallback.md        轴判不出来时的降级与拒答
-orchestrator/state-machine.md   状态与退回规则
-compiler/schema.yaml      输出契约（唯一真相）
-templates/output.md       输出模板（由 schema 派生）
-guardrails/checklist.yaml 七道门禁的可检验定义
+SKILL.md                    入口：六条公理 + 四轴路由 + 加载顺序 + 七道门禁
+kernel/principles.md        公理长版（含可证伪要求）
+router/axes.yaml            四轴路由表（机器可读）
+router/fallback.md          轴判不出来时的降级与拒答
+orchestrator/state-machine.md
+compiler/schema.yaml        输出契约（唯一真相）
+templates/output.md         输出模板（由 schema 派生，不单独改）
+guardrails/checklist.yaml   七道门禁的可检验定义
 operators/
-  verbs/                  frame / decompose / weigh / trace / collide / choose
-  flows/                  vertical / spiral / diagnose / retro / structure / defensive
-  lenses/                 failure-list / premortem
-  loop/                   feedback
-examples/                 6 个跨域完整示例（含 1 个"拒答"）
-evals/                    cases.jsonl + run.py + CI（无需 LLM 的结构自检）
+  verbs/                    frame / decompose / weigh / trace / collide / choose
+  flows/                    vertical / spiral / diagnose / retro / structure（+ defensive 叠加器）
+  lenses/                   failure-list / premortem
+  loop/                     feedback
+examples/                   6 个跨域完整示例（含 1 个拒答）
+evals/                      cases.jsonl + run.py + CI（无需 LLM 的结构自检）
 ```
 
----
+## 它靠什么不腐烂
 
-## 设计原则
+不是靠 code review，是靠**准入条件**（见 `CONTRIBUTING.md`）：新增或修改算子必须同时满足 5 条 —— 有轴能选中它、契约里有它的位置、有回归用例、与现有 verb 不重复、CHANGELOG 记一笔。少一条，PR 不合并。
 
-> **Kernel 内联不可变，Operators 按需加载，Router 用 4 个可判的轴，Compiler 固定，Guardrails 交证据不交布尔，Evals 可回归。**
-
----
-
-## 验证
+配套的自动检查：
 
 ```bash
-pip install pyyaml
+pip install -r evals/requirements.txt
 python evals/run.py
 ```
 
-CI 在每次 push 跑同一套检查（`.github/workflows/eval.yml`）。
+- **路由一致性**：17 条用例从四轴重新推导 flow / modifiers / mode，与用例期望逐条比对，防止规则表与实现漂移
+- **契约校验**：`examples/` 里每份 `payload` 按 `compiler/schema.yaml` 验必填字段与可证伪规则（如"权重最高 ≥ 最低 ×2""`kill_criteria` 不许写'感觉不对'"）
+- CI 在每次 push 和 PR 上跑同一套检查
 
----
+## 已知边界
 
-## 版本
+- **中文优先**：`SKILL.md` 目前是中文。英文版欢迎 PR（`README.en.md` 是给英文读者的入口，不是技能本体）。
+- **只验结构，不验判断质量**：`evals/` 能抓住"字段缺失、平均用力、写不可观测的措辞"，抓不住"这个根追得对不对"。后者只能靠 `examples/` 对齐和人工 review。
+- **不替代专业判断**：医疗、法务、具体投资标的的结论，它只帮你把问题问清楚，不替你下结论。
 
-当前 **v0.2.0** —— 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
-固定版本下载：`https://github.com/nvndfvx/yd-thinking/releases/tag/v0.2.0`
+## 路线图
 
----
+- `v0.3`：英文 `SKILL.md`、`payload` 的 JSON Schema 版本、按行业补例子（工程 / 医疗 / 法务）
+- `v1.0`：契约稳定、算子准入跑满一轮社区 PR 之后
 
 ## 许可
 
-- 代码（`evals/run.py`）：MIT
-- 文档（其余全部）：CC BY 4.0
+双许可：文档与技能内容 **CC BY 4.0**，代码 **MIT**。转载或改编请署名并保留仓库链接，详见 [LICENSE](LICENSE)。
 
----
-
-> 示例中的情境为虚构，仅用于演示分析过程。
+English: [README.en.md](README.en.md)

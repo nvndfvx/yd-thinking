@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v0.2.1 — 开源整备
+
+不改任何算子与契约，只让仓库可以被别人接手：
+
+- 重写 `README.md`：安装（Claude Code / Codex / DSH）、对照表、输出片段、已知边界、路线图。
+- 新增 `README.en.md`（英文入口）、`examples/README.md`（六份示例索引）。
+- 拆分许可：`LICENSE`（双许可总述）+ `LICENSE-MIT` + `LICENSE-CC-BY-4.0`。
+- 新增 `.gitignore` / `.gitattributes`（强制 LF，避免 Windows 贡献者把 CRLF 带进来）、`evals/requirements.txt`。
+- CI 改为 Python 3.10 / 3.12 矩阵，pip 缓存，只在 `main` 的 push 与 PR 上跑。
+- 修正 `SKILL.md` 自述与实际文件数不一致的两处（flows 数、examples 数）。
+
 ## v0.2.0
 
 架构从"看起来有七层"重做成"七层都能被机械验证"。核心改动：
@@ -32,10 +43,6 @@
 - 新增 `evals/cases.jsonl` + `evals/run.py` + GitHub Action（无需 LLM 的结构自检）。
 - 新增 `examples/` 6 个跨域示例（含 1 个 INSUFFICIENT 拒答）。
 - 新增 `CONTRIBUTING.md`（算子准入 5 条）、双许可 `LICENSE`。
-
-### 文档
-- README 重写：补 11 个原始模型 → 操作符的映射表、六条公理、安装与使用说明、拒答示例。
-- 新增 `.gitattributes`：关闭 Markdown/YAML 语言统计，避免仓库被误标为 Python 项目。
 
 ## v0.1.0
 
